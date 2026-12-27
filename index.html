@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fanta Zollino</title>
+<body>Caricamento...
+<script>
+(async()=>{try{
+const t=await Promise.all(['a.txt','b.txt'].map(async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw Error('Manca il file '+f);return (await r.text()).replace(/\s/g,'')}));
+const z=Uint8Array.from(atob(t.join('')),c=>c.charCodeAt(0));
+const html=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+document.open();document.write(html);document.close();
+}catch(e){document.body.textContent='Errore: '+e.message}})();
+</script>
